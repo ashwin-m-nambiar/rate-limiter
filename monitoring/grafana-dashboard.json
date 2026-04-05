@@ -1,0 +1,47 @@
+{
+  "title": "Rate Limiter Dashboard",
+  "uid": "rate-limiter-v1",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Decisions per second",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{
+        "expr": "sum by (decision) (rate(rate_limiter_requests_total[1m]))",
+        "legendFormat": "{{decision}}"
+      }]
+    },
+    {
+      "id": 2,
+      "title": "p99 decision latency (ms)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{
+        "expr": "histogram_quantile(0.99, sum(rate(rate_limiter_decision_duration_ms_bucket[5m])) by (le))",
+        "legendFormat": "p99"
+      }]
+    },
+    {
+      "id": 3,
+      "title": "AI verdicts",
+      "type": "piechart",
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8},
+      "targets": [{
+        "expr": "sum by (classification) (rate_limiter_ai_verdicts_total)",
+        "legendFormat": "{{classification}}"
+      }]
+    },
+    {
+      "id": 4,
+      "title": "Blocked clients",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 4, "x": 8, "y": 8},
+      "targets": [{
+        "expr": "rate_limiter_blocked_clients_total",
+        "legendFormat": "Blocked"
+      }]
+    }
+  ]
+}

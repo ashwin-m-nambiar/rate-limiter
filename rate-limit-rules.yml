@@ -1,0 +1,21 @@
+default:
+  limit: 1000
+  window_seconds: 60
+  anomaly_threshold_pct: 80
+
+rules:
+  - client_id: premium-client
+    endpoint: /api/orders
+    limit: 5000
+
+  - client_id: premium-client
+    endpoint: /api/search
+    limit: 2000
+
+  - client_id: free-client
+    endpoint: /api/orders
+    limit: 100
+
+  - client_id: free-client
+    endpoint: /api/search
+    limit: 50
